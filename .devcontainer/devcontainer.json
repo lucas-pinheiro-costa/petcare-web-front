@@ -16,7 +16,8 @@
   "onCreateCommand": "sudo apt-get update && sudo apt-get install -y libgtk-3-0 libnss3 libasound2 libxss1 libgbm-dev libatk1.0-0 libx11-xcb1 libdrm2 libxcomposite1 libxrandr2 libxi6 libxtst6 xauth xvfb && sudo rm -rf /var/lib/apt/lists/*",
 
   // Instalação do Angular CLI globalmente e as dependências do projeto existente
-  "postCreateCommand": "npm install -g @angular/cli@latest && if [ ! -f package.json ]; then ng new petcare-web-front --directory . --routing --style scss --strict --skip-git --package-manager npm; else npm install; fi",
+  "postCreateCommand": "npm install -g @angular/cli@latest",
+  // TODO: comando adicional ( && if [ ! -f package.json ]; then ng new petcare-web-front --directory . --routing --style scss --strict --skip-git --package-manager npm; else npm install; fi)
 
   "customizations": {
     "vscode": {
