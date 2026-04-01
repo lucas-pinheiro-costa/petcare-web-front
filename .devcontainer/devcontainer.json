@@ -1,6 +1,6 @@
 {
   "name": "petcare-web-front",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
   "remoteUser": "node",
 
   // Porta do ng server
