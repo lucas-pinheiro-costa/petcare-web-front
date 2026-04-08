@@ -56,7 +56,7 @@ jobs:
 
       - name: Executar Testes Unitários (Headless)
         # O ChromeHeadless é obrigatório no CI, pois o Ubuntu do GitHub não tem interface gráfica
-        run: npm run test -- --no-watch --browsers=ChromeHeadless --code-coverage
+        run: npm run test -- --watch=false --coverage
 
       - name: Construir a Aplicação (Build de Produção)
         # Garante que o projeto compila sem erros para deploy
