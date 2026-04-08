@@ -56,4 +56,4 @@ jobs:
 
       - name: Construir a Aplicação (Build de Produção)
         # Garante que o projeto compila sem erros para deploy
-        run: npm run build --configuration production
+        run: npm run build
