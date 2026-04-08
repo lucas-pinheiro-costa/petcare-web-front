@@ -5,9 +5,9 @@ name: CI - PetCare Front-end
 
 on:
   push:
-    branches-ignore: ['main']
+    branches: ['**']
   pull_request:
-    branches: ['main']
+    branches: ['**']
 
 concurrency:
   # Evita que múltiplas execuções do mesmo workflow sejam executadas simultaneamente, cancelando as anteriores
