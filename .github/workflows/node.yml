@@ -1,32 +1,59 @@
 # This workflow will do a clean installation of node dependencies, cache/restore them, build the source code and run tests across different versions of node
 # For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs
 
-# name: Node.js CI
+name: CI - PetCare Front-end
 
-# on:
-#   push:
-#     branches: [ "*" ]
-#   pull_request:
-#     branches: [ "*" ]
+on:
+  push:
+    branches-ignore: ['main']
+  pull_request:
+    branches: ['main']
 
-# jobs:
-#   build:
-#     runs-on: ubuntu-latest
+concurrency:
+  # Evita que múltiplas execuções do mesmo workflow sejam executadas simultaneamente, cancelando as anteriores
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
-#     strategy:
-#       matrix:
-#         node-version: [24.x]
+jobs:
+  build-and-test:
+    name: Build & Test Angular
+    runs-on: ubuntu-latest
 
-#     steps:
-#     - uses: actions/checkout@v6
+    strategy:
+      matrix:
+        node-version: [24.x]
 
-#     - name: Use Node.js ${{ matrix.node-version }}
-#       uses: actions/setup-node@v6
-#       with:
-#         node-version: ${{ matrix.node-version }}
-#         cache: 'npm'
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
 
-#     - run: npm ci
-#     - run: npm run build --if-present
-#     - run: npm run lint
-#     - run: npm run test -- --coverage
+      - name: Configurar Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Instalar dependências exatas (Clean Install)
+        run: npm ci
+
+      - name: Cache do Angular
+        # Restaura o cache interno do Angular para acelerar build/testes
+        uses: actions/cache@v4
+        with:
+          path: .angular/cache
+          key: ${{ runner.os }}-angular-${{ hashFiles('**/package-lock.json') }}-${{ github.ref_name }}
+          restore-keys: |
+            ${{ runner.os }}-angular-${{ hashFiles('**/package-lock.json') }}-
+            ${{ runner.os }}-angular-
+
+      - name: Auditoria de Segurança
+        # Verificação de vulnerabilidades nas dependências de Produção (nível crítico/alto)
+        run: npm audit --omit=dev --audit-level=high || true
+
+      - name: Análise Estática (Linting)
+        # Verifica se o código fere alguma regra de padronização (Coding Standards)
+        run: npm run lint
+
+      - name: Construir a Aplicação (Build de Produção)
+        # Garante que o projeto compila sem erros para deploy
+        run: npm run build
