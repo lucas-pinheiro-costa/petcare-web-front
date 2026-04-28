@@ -3,6 +3,13 @@
   "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
   "remoteUser": "node",
 
+  "features": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+      "enableNonRootDocker": "true",
+      "moby": "false"
+    }
+  },
+
   // Porta do ng server
   "forwardPorts": [4200],
   "portsAttributes": {
@@ -13,7 +20,7 @@
   },
 
   // Dependências de SO para browsers headless (Cypress/Playwright)
-  "onCreateCommand": "sudo apt-get update && sudo apt-get install -y libgtk-3-0 libnss3 libasound2 libxss1 libgbm-dev libatk1.0-0 libx11-xcb1 libdrm2 libxcomposite1 libxrandr2 libxi6 libxtst6 xauth xvfb && sudo rm -rf /var/lib/apt/lists/*",
+  "onCreateCommand": "sudo apt-get update && sudo apt-get install -y libgtk-3-0 libnss3 libasound2 libxss1 libgbm-dev libatk1.0-0 libx11-xcb1 libdrm2 libxcomposite1 libxrandr2 libxi6 libxtst6 xauth xvfb curl && curl -s https://raw.githubusercontent.com/nektos/act/master/install.sh | sudo bash -s -- -b /usr/local/bin && sudo rm -rf /var/lib/apt/lists/*",
 
   // Instalação do Angular CLI globalmente e as dependências do projeto existente
   "postCreateCommand": "npm install -g @angular/cli@latest && npm install",
