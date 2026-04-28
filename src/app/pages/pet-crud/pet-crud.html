@@ -1,0 +1,27 @@
+<div class="card">
+  <h2>Gerenciamento de Pets</h2>
+
+  <p-table [value]="pets" [tableStyle]="{ 'min-width': '50rem' }">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Idade</th>
+        <th>Vacinado?</th>
+        <th>Ações</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-pet>
+      <tr>
+        <td>{{ pet.id }}</td>
+        <td>{{ pet.nome }}</td>
+        <td>{{ pet.idade }} anos</td>
+        <td>{{ pet.vacinado ? 'Sim' : 'Não' }}</td>
+        <td>
+          <p-button icon="pi pi-pencil" severity="success" [rounded]="true" class="mr-2"></p-button>
+          <p-button icon="pi pi-trash" severity="danger" [rounded]="true"></p-button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
