@@ -8,6 +8,11 @@ module.exports = defineConfig([
   {
     ignores: ['src/app/layout/**'],
     files: ['**/*.ts'],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.app.json', './tsconfig.spec.json'],
+      },
+    },
     extends: [
       eslint.configs.recommended,
       tseslint.configs.recommended,
@@ -32,6 +37,7 @@ module.exports = defineConfig([
           style: 'kebab-case',
         },
       ],
+      '@typescript-eslint/no-deprecated': 'error',
     },
   },
   {
