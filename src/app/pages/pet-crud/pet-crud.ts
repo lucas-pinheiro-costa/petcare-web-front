@@ -10,7 +10,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { CheckboxModule } from 'primeng/checkbox';
 // Modelo personalizado e depreciada
-import { Pet, LegacyPetDatabase } from '../../models/pet.model';
+import { Pet } from '../../models/pet.model';
 
 @Component({
   selector: 'app-pet-crud',
@@ -39,7 +39,8 @@ export class PetCrudComponent implements OnInit {
   ngOnInit() {
     // Aqui são carregados os dados depreciados (o "Listar")
     // O spread operator [...] é usado para criar uma cópia e não alterar o banco original diretamente
-    this.pets = [...LegacyPetDatabase.getPetsOffline()];
+    // this.pets = [...LegacyPetDatabase.getPetsOffline()];
+    this.pets = [];
   }
 
   // Inclusão (abre o modal vazio)
