@@ -1,7 +1,5 @@
 // O CSS estrutural do Layout Sakai
 @use 'assets/layout/layout.scss';
-// Importação do Tailwind CSS v4
-@import 'tailwindcss';
 // Importação dos ícones do PrimeNG
 @import 'primeicons/primeicons.css';
 
@@ -15,5 +13,3 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
-// Ainda podem ser adicionados outros estilos globais aqui, como variáveis CSS, mixins, etc. --- IGNORE ---
