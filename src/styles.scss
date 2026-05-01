@@ -2,8 +2,6 @@
 @use 'assets/layout/layout.scss';
 // Importação dos ícones do PrimeNG
 @import 'primeicons/primeicons.css';
-// Utilitários de espaçamento e estrutura do PrimeFlex
-@import 'primeflex/primeflex.css';
 
 // Reset para garantir que o layout ocupe a tela inteira
 html,
@@ -15,5 +13,3 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
-// Ainda podem ser adicionados outros estilos globais aqui, como variáveis CSS, mixins, etc. --- IGNORE ---
