@@ -1,0 +1,23 @@
+version: 2
+updates:
+  # Varre o package.json (Atualiza o Angular, PrimeNG, Tailwind, Axios, etc)
+  - package-ecosystem: "npm"
+    directory: "/"
+    target-branch: "main"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5   # Padronizado no limite de 5 PR
+
+  # Varre a pasta .github/workflows (Atualiza o checkout, setup-node, etc)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "main"
+    schedule:
+      interval: "weekly"
+
+  # Varre a pasta .devcontainer (Atualiza a imagem base do Node e features)
+  - package-ecosystem: "devcontainers"
+    directory: "/"
+    target-branch: "main"
+    schedule:
+      interval: "weekly"

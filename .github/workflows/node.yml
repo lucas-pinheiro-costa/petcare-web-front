@@ -46,14 +46,14 @@ jobs:
             ${{ runner.os }}-angular-${{ hashFiles('**/package-lock.json') }}-
             ${{ runner.os }}-angular-
 
-      - name: Auditoria de Segurança
+      - name: Auditoria de Segurança (SCA - Gatekeeper)
         # Verificação de vulnerabilidades nas dependências de Produção (nível crítico/alto)
-        run: npm audit --omit=dev --audit-level=high || true
+        run: npm audit --omit=dev --audit-level=high
 
-      - name: Análise Estática (Linting)
+      - name: Análise Estática (Linting & Deprecated Code)
         # Verifica se o código fere alguma regra de padronização (Coding Standards)
         run: npm run lint
 
       - name: Construir a Aplicação (Build de Produção)
-        # Garante que o projeto compila sem erros para deploy
+        # Garante que o projeto compila respeitando o Budget de performance
         run: npm run build

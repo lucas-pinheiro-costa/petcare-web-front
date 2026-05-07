@@ -48,16 +48,14 @@
         }
       },
       "extensions": [
-        // Extensões de produtividade para o Angular
-        "angular.ng-template", // Angular Language Service
-        "nrwl.angular-console", // UI para comandos Angular
-        // Extensões de qualidade de código
+        "angular.ng-template",
+        "nrwl.angular-console",
         "dbaeumer.vscode-eslint",
         "esbenp.prettier-vscode",
         "editorconfig.editorconfig",
-        // Extensões de testes / CI
-        "ms-playwright.playwright", // Suporte Playwright
-        "github.vscode-github-actions" // Facilita CI com GitHub Actions
+        "ms-playwright.playwright",
+        "github.vscode-github-actions",
+        "redhat.fabric8-analytics"
       ]
     }
   }
