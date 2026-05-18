@@ -4,7 +4,7 @@
   <div
     class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6 bg-slate-50 p-4 rounded-xl border border-slate-200"
   >
-    <h2 class="text-2xl font-bold text-slate-800 m-0">Equipe Veterinária</h2>
+    <h2 class="text-2xl font-bold text-slate-800 m-0">Equipe veterinária</h2>
     <p-button
       severity="success"
       label="Novo Profissional"
@@ -69,42 +69,54 @@
     [modal]="true"
   >
     <ng-template pTemplate="content">
-      <!-- Formulário estruturado com gap do Tailwind -->
       <div class="flex flex-col gap-5 mt-2">
         <div class="flex flex-col gap-1">
-          <label for="nome" class="text-sm font-bold text-slate-700">Nome Completo</label>
+          <label for="nome" class="text-sm font-bold text-slate-700">Nome completo</label>
           <input
             type="text"
             pInputText
             id="nome"
-            [(ngModel)]="veterinario.nome"
+            [formField]="vetForm.nome"
             class="w-full border-slate-300"
-            required
           />
-          @if (submitted && !veterinario.nome) {
-            <small class="text-red-500 font-medium mt-1">O nome é obrigatório.</small>
+
+          @if (vetForm.nome().touched() && vetForm.nome().invalid()) {
+            <ul class="m-0 p-0 list-none text-red-500 font-medium text-sm mt-1">
+              @for (error of vetForm.nome().errors(); track error) {
+                <li>{{ error.message }}</li>
+              }
+            </ul>
           }
         </div>
 
         <div class="flex flex-col gap-1">
           <label for="crmv" class="text-sm font-bold text-slate-700">Registro CRMV</label>
-          <p-inputNumber
+          <input
+            type="number"
+            pInputText
             id="crmv"
-            [(ngModel)]="veterinario.crmv"
-            class="w-full"
-            styleClass="w-full border-slate-300"
-          ></p-inputNumber>
+            [formField]="vetForm.crmv"
+            class="w-full border-slate-300"
+          />
+
+          @if (vetForm.crmv().touched() && vetForm.crmv().invalid()) {
+            <ul class="m-0 p-0 list-none text-red-500 font-medium text-sm mt-1">
+              @for (error of vetForm.crmv().errors(); track error) {
+                <li>{{ error.message }}</li>
+              }
+            </ul>
+          }
         </div>
 
-        <!-- Container de destaque para o Checkbox -->
         <div
           class="flex items-center gap-3 p-4 bg-slate-50 border border-slate-200 rounded-lg mt-2"
         >
-          <p-checkbox
-            [(ngModel)]="veterinario.plantonista"
-            [binary]="true"
-            inputId="plantonista"
-          ></p-checkbox>
+          <input
+            type="checkbox"
+            id="plantonista"
+            [formField]="vetForm.plantonista"
+            class="w-5 h-5 cursor-pointer accent-green-600"
+          />
           <label for="plantonista" class="text-slate-800 font-medium cursor-pointer"
             >Atende plantões de emergência?</label
           >
@@ -121,7 +133,13 @@
           severity="secondary"
           (onClick)="hideDialog()"
         ></p-button>
-        <p-button label="Salvar" icon="pi pi-check" (onClick)="saveVet()"></p-button>
+
+        <p-button
+          label="Salvar"
+          icon="pi pi-check"
+          (onClick)="saveVet()"
+          [disabled]="!vetForm().valid()"
+        ></p-button>
       </div>
     </ng-template>
   </p-dialog>
