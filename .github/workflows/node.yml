@@ -4,56 +4,60 @@
 name: CI - PetCare Front-end
 
 on:
-  push:
-    branches: ['**']
-  pull_request:
-    branches: ['**']
+    push:
+        branches: ['**']
+    pull_request:
+        branches: ['**']
 
 concurrency:
-  # Evita que múltiplas execuções do mesmo workflow sejam executadas simultaneamente, cancelando as anteriores
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+    # Evita que múltiplas execuções do mesmo workflow sejam executadas simultaneamente, cancelando as anteriores
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
 
 jobs:
-  build-and-test:
-    name: Build & Test Angular
-    runs-on: ubuntu-latest
+    build-and-test:
+        name: Build & Test Angular
+        runs-on: ubuntu-latest
 
-    strategy:
-      matrix:
-        node-version: [24.x]
+        strategy:
+            matrix:
+                node-version: [24.x]
 
-    steps:
-      - name: Checkout do código
-        uses: actions/checkout@v4
+        steps:
+            - name: Checkout do código
+              uses: actions/checkout@v4
 
-      - name: Configurar Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node-version }}
-          cache: 'npm'
+            - name: Configurar Node.js ${{ matrix.node-version }}
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ matrix.node-version }}
+                  cache: 'npm'
 
-      - name: Instalar dependências exatas (Clean Install)
-        run: npm ci
+            - name: Instalar dependências exatas (Clean Install)
+              run: npm ci
 
-      - name: Cache do Angular
-        # Restaura o cache interno do Angular para acelerar build/testes
-        uses: actions/cache@v4
-        with:
-          path: .angular/cache
-          key: ${{ runner.os }}-angular-${{ hashFiles('**/package-lock.json') }}-${{ github.ref_name }}
-          restore-keys: |
-            ${{ runner.os }}-angular-${{ hashFiles('**/package-lock.json') }}-
-            ${{ runner.os }}-angular-
+            - name: Cache do Angular
+              # Restaura o cache interno do Angular para acelerar build/testes
+              uses: actions/cache@v4
+              with:
+                  path: .angular/cache
+                  key: ${{ runner.os }}-angular-${{ hashFiles('**/package-lock.json') }}-${{ github.ref_name }}
+                  restore-keys: |
+                      ${{ runner.os }}-angular-${{ hashFiles('**/package-lock.json') }}-
+                      ${{ runner.os }}-angular-
 
-      - name: Auditoria de Segurança (SCA - Gatekeeper)
-        # Verificação de vulnerabilidades nas dependências de Produção (nível crítico/alto)
-        run: npm audit --omit=dev --audit-level=high
+            - name: Auditoria de Segurança (SCA - Gatekeeper)
+              # Verificação de vulnerabilidades nas dependências de Produção (nível crítico/alto)
+              run: npm audit --omit=dev --audit-level=high
 
-      - name: Análise Estática (Linting & Deprecated Code)
-        # Verifica se o código fere alguma regra de padronização (Coding Standards)
-        run: npm run lint
+            - name: Análise Estática (Linting & Deprecated Code)
+              # Verifica se o código fere alguma regra de padronização (Coding Standards)
+              run: npm run lint
 
-      - name: Construir a Aplicação (Build de Produção)
-        # Garante que o projeto compila respeitando o Budget de performance
-        run: npm run build
+            - name: Verificação de Estilo de Código (Prettier)
+              # Se o código estiver fora do padrão, este passo falha o pipeline
+              run: npm run format:check
+
+            - name: Construir a Aplicação (Build de Produção)
+              # Garante que o projeto compila respeitando o Budget de performance
+              run: npm run build
