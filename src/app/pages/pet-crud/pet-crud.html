@@ -1,83 +1,83 @@
 <div class="card">
-  <p-toolbar styleClass="mb-4 gap-2">
-    <ng-template pTemplate="left">
-      <p-button severity="success" label="Novo Pet" icon="pi pi-plus" (onClick)="openNew()" />
-    </ng-template>
-  </p-toolbar>
+    <p-toolbar styleClass="mb-4 gap-2">
+        <ng-template pTemplate="left">
+            <p-button severity="success" label="Novo Pet" icon="pi pi-plus" (onClick)="openNew()" />
+        </ng-template>
+    </p-toolbar>
 
-  <h2>Gerenciamento de Pets</h2>
+    <h2>Gerenciamento de Pets</h2>
 
-  <p-table [value]="pets" [tableStyle]="{ 'min-width': '50rem' }">
-    <ng-template pTemplate="header">
-      <tr>
-        <th>ID</th>
-        <th>Nome</th>
-        <th>Idade</th>
-        <th>Vacinado?</th>
-        <th>Ações</th>
-      </tr>
-    </ng-template>
-    <ng-template pTemplate="body" let-pet>
-      <tr>
-        <td>{{ pet.id }}</td>
-        <td>{{ pet.nome }}</td>
-        <td>{{ pet.idade }} anos</td>
-        <td>{{ pet.vacinado ? 'Sim' : 'Não' }}</td>
-        <td>
-          <p-button
-            icon="pi pi-pencil"
-            severity="success"
-            [rounded]="true"
-            class="mr-2"
-            (onClick)="editPet(pet)"
-          ></p-button>
-          <p-button
-            icon="pi pi-trash"
-            severity="danger"
-            [rounded]="true"
-            (onClick)="deletePet(pet)"
-          ></p-button>
-        </td>
-      </tr>
-    </ng-template>
-  </p-table>
+    <p-table [value]="pets" [tableStyle]="{ 'min-width': '50rem' }">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Idade</th>
+                <th>Vacinado?</th>
+                <th>Ações</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-pet>
+            <tr>
+                <td>{{ pet.id }}</td>
+                <td>{{ pet.nome }}</td>
+                <td>{{ pet.idade }} anos</td>
+                <td>{{ pet.vacinado ? 'Sim' : 'Não' }}</td>
+                <td>
+                    <p-button
+                        icon="pi pi-pencil"
+                        severity="success"
+                        [rounded]="true"
+                        class="mr-2"
+                        (onClick)="editPet(pet)"
+                    ></p-button>
+                    <p-button
+                        icon="pi pi-trash"
+                        severity="danger"
+                        [rounded]="true"
+                        (onClick)="deletePet(pet)"
+                    ></p-button>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
 
-  <p-dialog
-    [(visible)]="petDialog"
-    [style]="{ width: '450px' }"
-    header="Detalhes do Pet"
-    [modal]="true"
-    styleClass="p-fluid"
-  >
-    <ng-template pTemplate="content">
-      <div class="field mb-4">
-        <label for="nome" class="font-bold">Nome</label>
-        <input type="text" pInputText id="nome" [(ngModel)]="pet.nome" required />
-        @if (submitted && !pet.nome) {
-          <small class="p-error block mt-1">O nome é obrigatório.</small>
-        }
-      </div>
+    <p-dialog
+        [(visible)]="petDialog"
+        [style]="{ width: '450px' }"
+        header="Detalhes do Pet"
+        [modal]="true"
+        styleClass="p-fluid"
+    >
+        <ng-template pTemplate="content">
+            <div class="field mb-4">
+                <label for="nome" class="font-bold">Nome</label>
+                <input type="text" pInputText id="nome" [(ngModel)]="pet.nome" required />
+                @if (submitted && !pet.nome) {
+                    <small class="p-error block mt-1">O nome é obrigatório.</small>
+                }
+            </div>
 
-      <div class="field mb-4">
-        <label for="idade" class="font-bold">Idade</label>
-        <p-inputNumber id="idade" [(ngModel)]="pet.idade"></p-inputNumber>
-      </div>
+            <div class="field mb-4">
+                <label for="idade" class="font-bold">Idade</label>
+                <p-inputNumber id="idade" [(ngModel)]="pet.idade"></p-inputNumber>
+            </div>
 
-      <div class="field-checkbox">
-        <p-checkbox [(ngModel)]="pet.vacinado" [binary]="true" inputId="vacinado"></p-checkbox>
-        <label for="vacinado" class="ml-2">O pet está vacinado?</label>
-      </div>
-    </ng-template>
+            <div class="field-checkbox">
+                <p-checkbox [(ngModel)]="pet.vacinado" [binary]="true" inputId="vacinado"></p-checkbox>
+                <label for="vacinado" class="ml-2">O pet está vacinado?</label>
+            </div>
+        </ng-template>
 
-    <ng-template pTemplate="footer">
-      <p-button
-        label="Cancelar"
-        icon="pi pi-times"
-        [text]="true"
-        severity="secondary"
-        (onClick)="hideDialog()"
-      ></p-button>
-      <p-button label="Salvar" icon="pi pi-check" [text]="true" (onClick)="savePet()"></p-button>
-    </ng-template>
-  </p-dialog>
+        <ng-template pTemplate="footer">
+            <p-button
+                label="Cancelar"
+                icon="pi pi-times"
+                [text]="true"
+                severity="secondary"
+                (onClick)="hideDialog()"
+            ></p-button>
+            <p-button label="Salvar" icon="pi pi-check" [text]="true" (onClick)="savePet()"></p-button>
+        </ng-template>
+    </p-dialog>
 </div>

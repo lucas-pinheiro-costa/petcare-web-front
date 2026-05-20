@@ -49,8 +49,8 @@ export class VeterinarioCrudComponent implements OnInit {
 
     ngOnInit() {
         this.veterinarios = [
-            { id: 1, nome: "Dra. Amanda Silva", crmv: 15420, plantonista: true },
-            { id: 2, nome: "Dr. Carlos Souza", crmv: 9845, plantonista: false }
+            { id: 1, nome: 'Dra. Amanda Silva', crmv: 15420, plantonista: true },
+            { id: 2, nome: 'Dr. Carlos Souza', crmv: 9845, plantonista: false }
         ];
     }
 
