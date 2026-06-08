@@ -1,0 +1,63 @@
+<div class="bg-white rounded-2xl shadow-md p-6 m-4 border border-slate-200">
+    <div class="flex items-center justify-between gap-4 mb-6 bg-slate-50 p-4 rounded-xl border border-slate-200">
+        <h2 class="text-2xl font-bold text-slate-800 m-0">Equipe Veterinária</h2>
+        <p-button severity="success" label="Novo Profissional" icon="pi pi-plus" (onClick)="openNew()" />
+    </div>
+
+    <p-table [value]="veterinarios()" [tableStyle]="{ 'min-width': '50rem' }">
+        <ng-template pTemplate="header">
+            <tr>
+                <th class="text-slate-600">ID</th>
+                <th class="text-slate-600">Nome</th>
+                <th class="text-slate-600">CRMV</th>
+                <th class="text-slate-600">Ações</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-vet>
+            <tr class="hover:bg-slate-50 transition-colors">
+                <td class="font-medium text-slate-700">{{ vet.id }}</td>
+                <td class="text-slate-800">{{ vet.nome }}</td>
+                <td class="text-slate-600">{{ vet.crmv }}</td>
+                <td class="flex gap-2">
+                    <p-button
+                        icon="pi pi-eye"
+                        severity="info"
+                        [rounded]="true"
+                        [text]="true"
+                        (onClick)="viewVet(vet)"
+                    ></p-button>
+                    <p-button
+                        icon="pi pi-pencil"
+                        severity="success"
+                        [rounded]="true"
+                        [text]="true"
+                        (onClick)="editVet(vet)"
+                    ></p-button>
+                    <p-button
+                        icon="pi pi-trash"
+                        severity="danger"
+                        [rounded]="true"
+                        [text]="true"
+                        (onClick)="deleteVet(vet)"
+                    ></p-button>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+
+    <p-dialog
+        [visible]="vetDialog()"
+        (visibleChange)="vetDialog.set($event)"
+        [style]="{ width: '450px' }"
+        [header]="dialogHeader()"
+        [modal]="true"
+    >
+        <app-veterinario-form
+            [veterinarioInput]="selectedVet()"
+            [readonly]="isReadOnly()"
+            (save)="saveVet($event)"
+            (cancel)="hideDialog()"
+        >
+        </app-veterinario-form>
+    </p-dialog>
+</div>

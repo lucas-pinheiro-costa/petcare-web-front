@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { AppLayout } from './layout/component/app.layout';
 import { PetCrudComponent } from './pages/pet-crud/pet-crud';
-import { VeterinarioCrudComponent } from './pages/veterinario-crud/veterinario-crud';
+import { VeterinarioListComponent } from './pages/veterinario-list/veterinario-list';
 
 export const routes: Routes = [
     {
@@ -14,7 +14,7 @@ export const routes: Routes = [
             },
             {
                 path: 'veterinarios',
-                component: VeterinarioCrudComponent
+                component: VeterinarioListComponent
             }
         ]
     }

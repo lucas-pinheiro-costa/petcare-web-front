@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { VeterinarioCrud } from './veterinario-crud';
+import { VeterinarioList } from './veterinario-list';
 
-describe('VeterinarioCrud', () => {
-    let component: VeterinarioCrud;
-    let fixture: ComponentFixture<VeterinarioCrud>;
+describe('VeterinarioList', () => {
+    let component: VeterinarioList;
+    let fixture: ComponentFixture<VeterinarioList>;
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            imports: [VeterinarioCrud]
+            imports: [VeterinarioList]
         }).compileComponents();
 
-        fixture = TestBed.createComponent(VeterinarioCrud);
+        fixture = TestBed.createComponent(VeterinarioList);
         component = fixture.componentInstance;
         await fixture.whenStable();
     });
