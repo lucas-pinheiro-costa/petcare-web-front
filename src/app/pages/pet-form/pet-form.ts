@@ -24,7 +24,7 @@ const createEmptyPet = (): Pet => ({
 })
 export class PetFormComponent {
     pet = input<Pet | null>(null);
-    close = output<void>();
+    closeModal = output<void>();
 
     private readonly petService = inject(PetService);
 
@@ -47,11 +47,11 @@ export class PetFormComponent {
     onSave(): void {
         if (this.petForm().valid()) {
             this.petService.salvar(this.petModel());
-            this.close.emit();
+            this.closeModal.emit();
         }
     }
 
     onCancel(): void {
-        this.close.emit();
+        this.closeModal.emit();
     }
 }

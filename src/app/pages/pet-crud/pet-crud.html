@@ -52,7 +52,7 @@
         (onHide)="hideDialog()"
     >
         <ng-template pTemplate="content">
-            <app-pet-form [pet]="selectedPet()" (close)="hideDialog()"></app-pet-form>
+            <app-pet-form [pet]="selectedPet()" (closeModal)="hideDialog()"></app-pet-form>
         </ng-template>
     </p-dialog>
 </div>
