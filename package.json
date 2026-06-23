@@ -11,7 +11,7 @@
         "format:check": "prettier --check \"src/**/*.{ts,html,scss}\"",
         "format:fix": "prettier --write \"src/**/*.{ts,html,scss}\"",
         "uml:generate": "tsuml2 --glob \"src/app/models/*.ts\" -o docs/diagrama-dominio.svg",
-        "cpd": "jscpd src --ignore \"**/*.spec.ts\""
+        "cpd": "jscpd src --ignore \"**/*.spec.ts\" --ignore \"src/assets/**\" --threshold 0"
     },
     "private": true,
     "packageManager": "npm@11.9.0",
