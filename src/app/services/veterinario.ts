@@ -28,4 +28,20 @@ export class VeterinarioService {
     remover(id: number): void {
         this.veterinariosSignal.update((vets) => vets.filter((v) => v.id !== id));
     }
+
+    // TODO: Limpar trecho com Code Smells intencionais
+    processarDadosLegados() {
+        // 1. Code Smell: Variável declarada e nunca utilizada
+        const variavelInutil = 'Não faço nada';
+
+        // 2. Code Smell: Número Mágico
+        const dataLimite = Date.now() + 86400000;
+
+        // 3. Code Smell: Bloco vazio
+        try {
+            console.log('Processando...');
+        } catch (error) {
+            // Bloco catch engolindo o erro em silêncio
+        }
+    }
 }
