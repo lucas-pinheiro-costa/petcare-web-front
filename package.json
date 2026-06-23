@@ -10,7 +10,8 @@
         "lint": "ng lint",
         "format:check": "prettier --check \"src/**/*.{ts,html,scss}\"",
         "format:fix": "prettier --write \"src/**/*.{ts,html,scss}\"",
-        "uml:generate": "tsuml2 --glob \"src/app/models/*.ts\" -o docs/diagrama-dominio.svg"
+        "uml:generate": "tsuml2 --glob \"src/app/models/*.ts\" -o docs/diagrama-dominio.svg",
+        "cpd": "jscpd src --ignore \"**/*.spec.ts\" --ignore \"src/assets/**\" --threshold 0"
     },
     "private": true,
     "packageManager": "npm@11.9.0",
@@ -42,6 +43,7 @@
         "@types/jasmine": "^6.0.0",
         "angular-eslint": "21.3.1",
         "eslint": "^10.0.3",
+        "jscpd": "^5.0.11",
         "jsdom": "^28.0.0",
         "prettier": "^3.8.3",
         "tsuml2": "^0.17.1",
