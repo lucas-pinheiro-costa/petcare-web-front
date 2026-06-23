@@ -63,6 +63,9 @@ jobs:
               run: npm run uml:generate
 
             - name: Salvar o artefato do Diagrama UML
+              # A condição abaixo faz o pipeline ignorar este passo quando rodado via 'act'
+              if: ${{ !env.ACT }}
+
               # Faz o upload da imagem gerada permitindo baixar na aba 'Actions' do GitHub
               uses: actions/upload-artifact@v4
               with:
