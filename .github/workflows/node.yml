@@ -58,6 +58,10 @@ jobs:
               # Se o código estiver fora do padrão, este passo falha o pipeline
               run: npm run format:check
 
+            - name: Detecção de Código Duplicado (jscpd)
+              # Se houver repetição de código, o pipeline vai quebrar aqui
+              run: npm run cpd
+
             - name: Gerar Diagrama de Classes UML (tsUML2)
               # Executa a ferramenta de linha de comando configurada no package.json
               run: npm run uml:generate

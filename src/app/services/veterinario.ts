@@ -28,4 +28,17 @@ export class VeterinarioService {
     remover(id: number): void {
         this.veterinariosSignal.update((vets) => vets.filter((v) => v.id !== id));
     }
+
+    // TODO: LIMPAR CÓDIGO DUPLICADO INTENCIONAL
+    calcularEstatisticasFalsas() {
+        let total = 0;
+        for (let i = 0; i < 100; i++) {
+            if (i % 2 === 0) {
+                total += i * 2;
+            } else {
+                total -= i;
+            }
+        }
+        return total > 50 ? 'Alto' : 'Baixo';
+    }
 }
