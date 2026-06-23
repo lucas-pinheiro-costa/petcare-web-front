@@ -58,6 +58,18 @@ jobs:
               # Se o código estiver fora do padrão, este passo falha o pipeline
               run: npm run format:check
 
+            - name: Gerar Diagrama de Classes UML (tsUML2)
+              # Executa a ferramenta de linha de comando configurada no package.json
+              run: npm run uml:generate
+
+            - name: Salvar o artefato do Diagrama UML
+              # Faz o upload da imagem gerada permitindo baixar na aba 'Actions' do GitHub
+              uses: actions/upload-artifact@v4
+              with:
+                  name: UML-Diagrama-Dominio
+                  path: docs/diagrama-dominio.svg
+                  retention-days: 7
+
             - name: Construir a Aplicação (Build de Produção)
               # Garante que o projeto compila respeitando o Budget de performance
               run: npm run build

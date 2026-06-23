@@ -9,7 +9,8 @@
         "test": "ng test",
         "lint": "ng lint",
         "format:check": "prettier --check \"src/**/*.{ts,html,scss}\"",
-        "format:fix": "prettier --write \"src/**/*.{ts,html,scss}\""
+        "format:fix": "prettier --write \"src/**/*.{ts,html,scss}\"",
+        "uml:generate": "tsuml2 --glob \"src/app/models/*.ts\" -o docs/diagrama-dominio.svg"
     },
     "private": true,
     "packageManager": "npm@11.9.0",
@@ -43,12 +44,15 @@
         "eslint": "^10.0.3",
         "jsdom": "^28.0.0",
         "prettier": "^3.8.3",
+        "tsuml2": "^0.17.1",
         "typescript": "~5.9.2",
         "typescript-eslint": "8.56.1",
         "vitest": "^4.0.8"
     },
     "overrides": {
         "vite": "^7.3.2",
-        "esbuild": "^0.28.1"
+        "esbuild": "^0.28.1",
+        "undici": "^7.28.0",
+        "piscina": "^5.2.0"
     }
 }
