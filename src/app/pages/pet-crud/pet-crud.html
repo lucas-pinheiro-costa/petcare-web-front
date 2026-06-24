@@ -10,11 +10,11 @@
     <p-table [value]="petService.pets()" [tableStyle]="{ 'min-width': '50rem' }">
         <ng-template pTemplate="header">
             <tr>
-                <th>ID</th>
-                <th>Nome</th>
-                <th>Idade</th>
-                <th>Vacinado?</th>
-                <th>Ações</th>
+                <th scope="col">ID</th>
+                <th scope="col">Nome</th>
+                <th scope="col">Idade</th>
+                <th scope="col">Vacinado?</th>
+                <th scope="col">Ações</th>
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-pet>

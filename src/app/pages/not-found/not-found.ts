@@ -5,7 +5,6 @@ import { ButtonModule } from 'primeng/button';
 @Component({
     selector: 'app-not-found',
     imports: [ButtonModule, RouterModule],
-    templateUrl: './not-found.html',
-    styleUrl: './not-found.scss'
+    templateUrl: './not-found.html'
 })
 export class NotFoundComponent {}

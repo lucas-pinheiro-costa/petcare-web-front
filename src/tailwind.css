@@ -2,11 +2,3 @@
 @import 'tailwindcss-primeui';
 
 @custom-variant dark (&:where(.my-app-dark, .my-app-dark *));
-
-/* @layer utilities {
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
-    }
-  }
-} */
