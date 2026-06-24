@@ -19,9 +19,9 @@ import { VeterinarioService } from '../../services/veterinario';
 })
 export class VeterinarioFormComponent implements OnInit {
     // Injeção de dependências usando a função inject()
-    private veterinarioService = inject(VeterinarioService);
-    private route = inject(ActivatedRoute);
-    private router = inject(Router);
+    private readonly veterinarioService = inject(VeterinarioService);
+    private readonly route = inject(ActivatedRoute);
+    private readonly router = inject(Router);
 
     // Substitui os inputs() e outputs() por signals internos de controle
     isReadOnly = signal<boolean>(false);

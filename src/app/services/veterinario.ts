@@ -5,7 +5,7 @@ import { Veterinario } from '../models/veterinario.model';
     providedIn: 'root' // Garante que o serviço seja um Singleton (instância única em todo o app)
 })
 export class VeterinarioService {
-    private veterinariosSignal = signal<Veterinario[]>([
+    private readonly veterinariosSignal = signal<Veterinario[]>([
         { id: 1, nome: 'Dra. Amanda Silva', crmv: 15420, plantonista: true },
         { id: 2, nome: 'Dr. Carlos Souza', crmv: 9845, plantonista: false }
     ]);

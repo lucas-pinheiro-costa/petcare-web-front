@@ -7,10 +7,10 @@
     <p-table [value]="veterinarios()" [tableStyle]="{ 'min-width': '50rem' }">
         <ng-template pTemplate="header">
             <tr>
-                <th class="text-slate-600">ID</th>
-                <th class="text-slate-600">Nome</th>
-                <th class="text-slate-600">CRMV</th>
-                <th class="text-slate-600">Ações</th>
+                <th class="text-slate-600" scope="col">ID</th>
+                <th class="text-slate-600" scope="col">Nome</th>
+                <th class="text-slate-600" scope="col">CRMV</th>
+                <th class="text-slate-600" scope="col">Ações</th>
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-vet>

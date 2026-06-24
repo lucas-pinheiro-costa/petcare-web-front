@@ -16,7 +16,7 @@ import { VeterinarioService } from '../../services/veterinario';
 })
 export class VeterinarioListComponent {
     public veterinarioService = inject(VeterinarioService);
-    private router = inject(Router);
+    private readonly router = inject(Router);
 
     get veterinarios() {
         return this.veterinarioService.veterinarios;
