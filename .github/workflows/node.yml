@@ -38,7 +38,7 @@ jobs:
 
             - name: Cache do Angular
               # Restaura o cache interno do Angular para acelerar build/testes
-              uses: actions/cache@v4
+              uses: actions/cache@v6
               with:
                   path: .angular/cache
                   key: ${{ runner.os }}-angular-${{ hashFiles('**/package-lock.json') }}-${{ github.ref_name }}
