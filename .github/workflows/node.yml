@@ -71,7 +71,7 @@ jobs:
               if: ${{ !env.ACT }}
 
               # Faz o upload da imagem gerada permitindo baixar na aba 'Actions' do GitHub
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v7
               with:
                   name: UML-Diagrama-Dominio
                   path: docs/diagrama-dominio.svg
